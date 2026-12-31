@@ -50,8 +50,8 @@ export function DistributionChart({ battle, settings }: { battle: Battle; settin
     }
     return <LineChart data={rows} margin={{ top: 12, right: 14, bottom: 20, left: 0 }} accessibilityLayer={false}>
             <CartesianGrid vertical={false} stroke="var(--border)" />
-            <XAxis type="number" dataKey="position" domain={[0, 1]} ticks={[0, .5, 1]} tickLine={false} axisLine={false} tickMargin={10} tickFormatter={value => value === 0 ? '低胜率' : value === 1 ? '高胜率' : '队内相对顺序'} />
-            <YAxis type="number" domain={[data.min, data.max]} ticks={data.ticks} interval={0} width={52} tickLine={false} axisLine={false} tickFormatter={value => formatPercent(value, 0)} />
+            <XAxis type="number" dataKey="position" domain={[0, 1]} ticks={[0, .5, 1]} tick={{ fill: 'var(--text-muted)' }} tickLine={false} axisLine={false} tickMargin={10} tickFormatter={value => value === 0 ? '低胜率' : value === 1 ? '高胜率' : '队内相对顺序'} />
+            <YAxis type="number" domain={[data.min, data.max]} ticks={data.ticks} interval={0} width={52} tick={{ fill: 'var(--text-muted)' }} tickLine={false} axisLine={false} tickFormatter={value => formatPercent(value, 0)} />
             <ChartLegend content={<ChartLegendContent />} verticalAlign="top" align="right" />
 
             {(['ally', 'enemy'] as const).map(team => <Line key={team} type="monotoneX" dataKey={team} name={team} stroke={`var(--color-${team})`} strokeWidth={2.5} connectNulls isAnimationActive={false} activeDot={false} dot={props => renderPoint(team, props)} />)}
